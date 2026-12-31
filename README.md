@@ -43,17 +43,16 @@ physical time step.
 
 ## Evidence ladder
 
-1. **Current:** a Lean theorem for one native product step, checked against
-   an exact Rust implementation. New Lean theorems count the five native
-   two-bond routes and their total weight of eight, and prove the local
-   second-receiver update from its incoming area Laplacian. The resulting
-   product formula is conditional on the transport value at the first
-   evolved layer. An independent exact-fraction replay of the *full pinned
-   gradients* reaches that second receiver after two steps and produces an
-   ideal AND readout on four prepared Boolean cases, with severe attenuation
-   and no substrate output restoration. See [EXPERIMENT_01.md](EXPERIMENT_01.md)
-   and [LEAN_STATUS.md](LEAN_STATUS.md). The full two-step equation and
-   Rust/Lean correspondence are not yet formally verified.
+1. **Current:** Lean proves the exact positive-receiver response after two
+   native updates of an explicit prepared state. It derives the weighted
+   transport, the receiver's relaxing chi value, and
+   `psi₂ = (32/361) h⁴ x y z_live`, where
+   `z_live = z[1-h²(48+3z¹⁰/19⁸)]`. The earlier first-step Rust handoff
+   remains independently tested. Exact-fraction replay gives an ideal
+   external AND readout for four prepared Boolean cases, with severe
+   attenuation and no substrate output restoration. See
+   [EXPERIMENT_01.md](EXPERIMENT_01.md) and [LEAN_STATUS.md](LEAN_STATUS.md).
+   Arbitrary-history Rust/Lean equivalence is not established.
 2. Derive a complete Boolean gate with output restoration, fan-out, and a
    composable truth table from the **current** pinned two-field action.
 3. Derive retained memory, branching, and a finite program interpreter on

@@ -1,37 +1,45 @@
 # Lean proof status
 
 Source: `gpartin/C19Core@49a92eebe11889fa9c152906d7bf5aa3e10b93ff`.
-Lean 4.36.0; the Lake manifest pins C19Core and its Mathlib dependencies.
-The local build uses the shared C19Workspace package cache. No native
-equations or action have been changed. A later C19Core checkout adds one
-stencil moment lemma but leaves the pinned stencil and update unchanged.
+Lean 4.36.0; Lake pins C19Core and Mathlib. The local build uses the shared
+C19Workspace package cache. No native action or field equation changed.
 
-Verified in `C19DeterministicRuntime/TwoBond.lean`:
+The package proves the positive-receiver formula from two applications of
+the pinned `next` update. Its explicit Cauchy preparation places `chi₀=x`
+and `psi₂=y` at the origin, `chi₀=z` at `(2,0,0)`, and `chi₂=19` everywhere.
+Both initial time layers are equal. No wave output is assigned.
 
-- `five_two_bond_paths`: exactly five two-bond routes reach `(2,0,0)`
-  from the origin under the native directed 18-neighbor stencil.
-- `two_bond_weight_eight`: their face/edge weighted sum is exactly eight.
+Main result in `C19DeterministicRuntime/TwoStep.lean`:
 
-Verified in `C19DeterministicRuntime/SecondStep.lean`:
+```text
+liveZ(h,z) = z[1 - h²(48 + 3z¹⁰/19⁸)]
+prepared_two_step_response:
+  psi₂((2,0,0), step 2) = (32/361) h⁴ x y liveZ(h,z)
+```
 
-- `native_second_receiver_from_area`: under explicit zero and chi-field
-  values at the second receiver, the native `next` update gives
-  `psi₂(next) = -(2/361) h² z areaLap₁(now)`.
-- `native_second_receiver_transport_gate`: if, in addition,
-  `areaLap₁(now) = -16 h² x y`, then
-  `psi₂(next) = (32/361) h⁴ x y z`.
+The supporting Lean theorems expose the derivation:
 
-Both modules print only Lean's standard axioms `propext`,
-`Classical.choice`, and `Quot.sound`. There is no `sorry`, custom axiom,
-or assumed transport lemma in the code. The second theorem's transport
-equation is an explicit hypothesis, not a derived fact.
+- `five_two_bond_paths`, `two_bond_weight_eight`: five native two-bond
+  paths and total weighted path sum eight.
+- `profile_transport`: the corresponding finite-support area profile has
+  Laplacian `-16 h²xy` at the second receiver.
+- `first_area_from_local`: the actual native first update produces the
+  predicted area at an initially empty background site.
+- `prepared_first_transport`: the prepared first update produces the
+  `-16 h²xy` transport value; this has no transport assumption.
+- `prepared_first_live_chi`: the receiver's chi becomes `liveZ(h,z)` under
+  its native spring and relaxation terms.
+- `prepared_two_step_response`: combines those results with the native
+  second update. It has no transport premise or fitted coefficient.
 
-**Open bridge:** prove the area Laplacian hypothesis for
-`now = next h prepared prepared` under the exact finite-support input
-preparation. The route sum alone is insufficient: the complete first
-native update and all first-layer field values must be carried through.
-Then prove the receiver's first-layer chi value, including its relaxation,
-to obtain the full two-step formula seen by the exact-fraction replay.
-Only afterward test restoration and direct chaining on the native state.
+The printed axiom audits contain only Lean's standard `propext`,
+`Classical.choice`, and `Quot.sound`. There is no `sorry` or custom axiom.
+
+The Python control also prepares a negative receiver at `(-2,0,0)` and
+reports its output. That negative-side statement and formal equivalence of
+the two preparations at the positive receiver remain open. The exact Rust
+handoff implements only the first prepared step. The theorem establishes
+a prepared two-step native response, not restoration, fan-out, a composable
+logic gate, intelligence, or an operating system.
 
 Build: `lake build C19DeterministicRuntime`.

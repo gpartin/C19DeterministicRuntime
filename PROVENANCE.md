@@ -18,11 +18,11 @@ step relation using the shared C19Workspace Lean environment.
 
 The exact two-step diagnostic in `experiments/two_step_probe.py` follows
 the same pinned field equations on the real-valued prepared histories.
-Its general cascade formula is currently a tested mathematical conjecture
-for this translation, not a compiled Lean theorem. Local second-receiver
-and stencil-route facts are now compiled Lean theorems; see
-`LEAN_STATUS.md` for the exact hypotheses and remaining bridge, and
-`EXPERIMENT_01.md` for the input preparation.
+The positive cascade formula is now a compiled Lean theorem for an explicit
+source and positive receiver preparation. The Python replay also prepares
+a negative receiver; its negative output and equivalence to the positive-only
+Lean preparation are not yet Lean theorems. See `LEAN_STATUS.md` for the
+exact theorem and scope, and `EXPERIMENT_01.md` for the replay preparation.
 
 The older calculator at `C:\Papers\paper_experiments\computational_universe`
 uses a different scalar-chi model. Its logic-gate and processor reports

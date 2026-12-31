@@ -4,9 +4,11 @@ Source action: pinned C19Core `49a92eebe11889fa9c152906d7bf5aa3e10b93ff`.
 `experiments/two_step_probe.py` translates the real-field restriction of
 the complete pinned matter and chi gradients, all eighteen directed C19
 neighbors, and the centered two-layer update. It uses `Fraction` throughout.
-The complete translation has **not** been verified by a new Lean theorem yet.
-Lean now verifies the two-bond route count and weight and the conditional
-local second-receiver update; see `LEAN_STATUS.md`.
+Lean now proves the positive-receiver formula from the pinned native update
+for an explicit preparation with the source and positive receiver. The Python
+probe also places a negative receiver at `(-2,0,0)`; equivalence of these
+two preparations at the positive receiver is still a separate formal check.
+See `LEAN_STATUS.md` for the exact Lean theorem and scope.
 
 Prepare the initial two layers identically. Everywhere, `chi_2=19`.
 At the origin set `chi_0=x`, `psi_2=y`. At sites `(+2,0,0)` and
@@ -40,10 +42,9 @@ one face/face route of weight `4` and four edge/edge routes of weight
 control on the second-step transport coefficient.
 
 These closed expressions were checked against independent exact full-force
-replay on the four Boolean pairs and signed/zero controls. They agree with
-the older cascade formula, now tested under the **current** two-field
-equations. This is executable exact arithmetic evidence, not a Lean proof
-of the general two-step formula.
+replay on the four Boolean pairs and signed/zero controls. The positive
+formula is also a Lean theorem for the explicitly prepared positive-side
+state. The negative-side formula remains exact arithmetic evidence.
 
 For `h=1/10`, `z=1`, the positive output is zero for `00`, `01`, `10`
 and is exactly `883145278129/191595820556281250` (about `4.61e-6`)
@@ -61,7 +62,7 @@ python experiments/two_step_probe.py --h 1/10 --x 1 --y 1 --z 1
 python -m unittest discover -s experiments -p test_two_step_probe.py
 ```
 
-Next proof gate: prove the incoming area Laplacian from the actual first
-native update in Lean, including the receiver's relaxing chi, then test
-signal restoration and direct input compatibility. The first-step theorem
-is already `native_first_product_step` in pinned LeanLanglandDerivation.
+Next research gate: test whether the attenuated positive output can directly
+drive another native stage under the same evolution, including fan-out and
+restoration. The prepared two-step response is a theorem, not a composable
+gate or a substrate-level NAND implementation.
