@@ -53,8 +53,12 @@ physical time step.
    attenuation and no substrate output restoration. See
    [EXPERIMENT_01.md](EXPERIMENT_01.md) and [LEAN_STATUS.md](LEAN_STATUS.md).
    Arbitrary-history Rust/Lean equivalence is not established.
-2. Derive a complete Boolean gate with output restoration, fan-out, and a
-   composable truth table from the **current** pinned two-field action.
+2. **Direct chaining control:** exact-fraction evolution through a third
+   step shows a third-site wave without new writes, but the proposed middle
+   `psi₂` output does not determine that wave. With middle `psi₂=0`, the
+   third site can still have nonzero `psi₀`. See
+   [EXPERIMENT_02.md](EXPERIMENT_02.md). Find a native local-state encoding
+   with output isolation, restoration, fan-out, and a composable truth table.
 3. Derive retained memory, branching, and a finite program interpreter on
    one evolving substrate. Record where externally prepared inputs enter.
 4. Run an adaptive task through the controlled runtime. Specify its input,

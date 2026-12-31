@@ -69,6 +69,15 @@ theorem prepared_two_step_response (h x y z : ℝ) :
   exact native_second_receiver_transport_gate h x y (liveZ h z) q first
     hqpsi hfpsi hfchi hfchi1 hftransport
 
+/-- With no initial chi displacement at the positive receiver, its
+second-step psi₂ output is zero for every source amplitude and time step. -/
+theorem zero_receiver_two_step_output (h x y : ℝ) :
+    (next h (prepared x y 0)
+      (next h (prepared x y 0) (prepared x y 0))).psi secondReceiver 2 = 0 := by
+  rw [prepared_two_step_response]
+  simp [liveZ]
+
 #print axioms prepared_two_step_response
+#print axioms zero_receiver_two_step_output
 
 end C19DeterministicRuntime

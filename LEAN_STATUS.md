@@ -31,6 +31,8 @@ The supporting Lean theorems expose the derivation:
   its native spring and relaxation terms.
 - `prepared_two_step_response`: combines those results with the native
   second update. It has no transport premise or fitted coefficient.
+- `zero_receiver_two_step_output`: with the receiver's initial `chi₀=0`,
+  its second-step `psi₂` is zero for all source amplitudes and time steps.
 
 The printed axiom audits contain only Lean's standard `propext`,
 `Classical.choice`, and `Quot.sound`. There is no `sorry` or custom axiom.
@@ -41,5 +43,10 @@ the two preparations at the positive receiver remain open. The exact Rust
 handoff implements only the first prepared step. The theorem establishes
 a prepared two-step native response, not restoration, fan-out, a composable
 logic gate, intelligence, or an operating system.
+
+`EXPERIMENT_02.md` now tests one more unmodified native step. It finds a
+third-site wave even when the proposed intermediate `psi₂` port is zero.
+This third-step control is exact-fraction computation, not yet a Lean
+theorem; it narrows the claim of direct composability for this preparation.
 
 Build: `lake build C19DeterministicRuntime`.

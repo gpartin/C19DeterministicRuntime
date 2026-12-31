@@ -27,3 +27,8 @@ exact theorem and scope, and `EXPERIMENT_01.md` for the replay preparation.
 The older calculator at `C:\Papers\paper_experiments\computational_universe`
 uses a different scalar-chi model. Its logic-gate and processor reports
 do not establish gates under the pinned two-vector action.
+
+The third-step control in `EXPERIMENT_02.md` is derived by replaying the
+pinned update from the same initial Cauchy layers. Its receiver-suppressed
+comparison changes one second-layer component only as a sensitivity
+diagnostic; it is not itself a native C19 trajectory.
