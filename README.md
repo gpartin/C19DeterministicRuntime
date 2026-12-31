@@ -62,7 +62,9 @@ physical time step.
    A six-site, two-layer snapshot reproduces the next Ψ vector for the
    tested preparation but gives the wrong χ. The full target neighborhood
    reproduces both; see [EXPERIMENT_03.md](EXPERIMENT_03.md). Natural
-   recurrence of a complete port remains open.
+   recurrence of a complete port remains open. A longer untouched trace
+   finds a fading leading pulse and no early full-state shape recurrence
+   for the tested preparation; see [EXPERIMENT_04.md](EXPERIMENT_04.md).
 3. Derive retained memory, branching, and a finite program interpreter on
    one evolving substrate. Record where externally prepared inputs enter.
 4. Run an adaptive task through the controlled runtime. Specify its input,

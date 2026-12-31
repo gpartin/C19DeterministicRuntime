@@ -60,4 +60,8 @@ further evolution. Sufficiency of the smaller six-site snapshot for Ψ
 beyond the tested controls, and self-reproduction of a complete port,
 are not Lean theorems.
 
+`EXPERIMENT_04.md` extends the untouched trajectory numerically and checks
+its first five steps against exact fractions. Its recurrence and stability
+observations are finite-run diagnostics, not Lean theorems.
+
 Build: `lake build C19DeterministicRuntime`.

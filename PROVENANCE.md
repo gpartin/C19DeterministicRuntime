@@ -40,3 +40,8 @@ the patch copies isolate which local state determines its next output.
 one-step field dependency under the pinned action. They do not assert that
 the compact port or a copied patch is generated again by subsequent
 native evolution.
+
+The longer recurrence probe in `EXPERIMENT_04.md` uses the same pinned
+gradient translation in floating point after an exact-fraction prefix.
+Its linearized step-size guard is an analytic check of the pinned update,
+not a full nonlinear stability proof or a physical clock calibration.
