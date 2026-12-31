@@ -18,3 +18,8 @@ jobs:
         run: cargo test --locked
       - name: Lint
         run: cargo clippy --all-targets --locked -- -D warnings
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact two-step probe
+        run: python -m unittest discover -s experiments -p test_two_step_probe.py

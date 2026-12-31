@@ -44,8 +44,12 @@ physical time step.
 ## Evidence ladder
 
 1. **Current:** a Lean theorem for one native product step, checked against
-   an exact Rust implementation; replay and policy tests pass. The Rust/Lean
-   correspondence is tested on examples, not yet formally verified.
+   an exact Rust implementation. An independent exact-fraction replay of
+   the *full pinned gradients* now reaches a second receiver after two
+   steps. It produces an ideal AND readout on four prepared Boolean cases,
+   with severe attenuation and no substrate output restoration. See
+   [EXPERIMENT_01.md](EXPERIMENT_01.md). The second-step equation and
+   Rust/Lean correspondence are not yet formally verified.
 2. Derive a complete Boolean gate with output restoration, fan-out, and a
    composable truth table from the **current** pinned two-field action.
 3. Derive retained memory, branching, and a finite program interpreter on

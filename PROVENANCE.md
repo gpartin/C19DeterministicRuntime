@@ -16,6 +16,12 @@ test does not prove compiler correctness or equivalence for arbitrary C19
 histories. Before broadening the simulator, formalize and test a general
 step relation using the shared C19Workspace Lean environment.
 
+The exact two-step diagnostic in `experiments/two_step_probe.py` follows
+the same pinned field equations on the real-valued prepared histories.
+Its general cascade formula is currently a tested mathematical conjecture
+for this translation, not a compiled Lean theorem. See
+`EXPERIMENT_01.md` for its input preparation and full scope.
+
 The older calculator at `C:\Papers\paper_experiments\computational_universe`
 uses a different scalar-chi model. Its logic-gate and processor reports
 do not establish gates under the pinned two-vector action.
