@@ -44,11 +44,15 @@ physical time step.
 ## Evidence ladder
 
 1. **Current:** a Lean theorem for one native product step, checked against
-   an exact Rust implementation. An independent exact-fraction replay of
-   the *full pinned gradients* now reaches a second receiver after two
-   steps. It produces an ideal AND readout on four prepared Boolean cases,
-   with severe attenuation and no substrate output restoration. See
-   [EXPERIMENT_01.md](EXPERIMENT_01.md). The second-step equation and
+   an exact Rust implementation. New Lean theorems count the five native
+   two-bond routes and their total weight of eight, and prove the local
+   second-receiver update from its incoming area Laplacian. The resulting
+   product formula is conditional on the transport value at the first
+   evolved layer. An independent exact-fraction replay of the *full pinned
+   gradients* reaches that second receiver after two steps and produces an
+   ideal AND readout on four prepared Boolean cases, with severe attenuation
+   and no substrate output restoration. See [EXPERIMENT_01.md](EXPERIMENT_01.md)
+   and [LEAN_STATUS.md](LEAN_STATUS.md). The full two-step equation and
    Rust/Lean correspondence are not yet formally verified.
 2. Derive a complete Boolean gate with output restoration, fan-out, and a
    composable truth table from the **current** pinned two-field action.
@@ -74,3 +78,7 @@ The policy decision is simulated; no side effects are authorized by this
 prototype.
 
 No LeanPool submission or intelligence safety claim is made here.
+
+The Lean package is pinned to the same C19Core commit as the runtime source.
+Build it with `lake build C19DeterministicRuntime` in the shared C19Workspace
+Lean environment; CI also builds the pinned package.

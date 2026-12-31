@@ -19,8 +19,10 @@ step relation using the shared C19Workspace Lean environment.
 The exact two-step diagnostic in `experiments/two_step_probe.py` follows
 the same pinned field equations on the real-valued prepared histories.
 Its general cascade formula is currently a tested mathematical conjecture
-for this translation, not a compiled Lean theorem. See
-`EXPERIMENT_01.md` for its input preparation and full scope.
+for this translation, not a compiled Lean theorem. Local second-receiver
+and stencil-route facts are now compiled Lean theorems; see
+`LEAN_STATUS.md` for the exact hypotheses and remaining bridge, and
+`EXPERIMENT_01.md` for the input preparation.
 
 The older calculator at `C:\Papers\paper_experiments\computational_universe`
 uses a different scalar-chi model. Its logic-gate and processor reports

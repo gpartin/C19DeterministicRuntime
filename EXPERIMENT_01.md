@@ -4,7 +4,9 @@ Source action: pinned C19Core `49a92eebe11889fa9c152906d7bf5aa3e10b93ff`.
 `experiments/two_step_probe.py` translates the real-field restriction of
 the complete pinned matter and chi gradients, all eighteen directed C19
 neighbors, and the centered two-layer update. It uses `Fraction` throughout.
-The translation has **not** been verified by a new Lean theorem yet.
+The complete translation has **not** been verified by a new Lean theorem yet.
+Lean now verifies the two-bond route count and weight and the conditional
+local second-receiver update; see `LEAN_STATUS.md`.
 
 Prepare the initial two layers identically. Everywhere, `chi_2=19`.
 At the origin set `chi_0=x`, `psi_2=y`. At sites `(+2,0,0)` and
@@ -59,7 +61,7 @@ python experiments/two_step_probe.py --h 1/10 --x 1 --y 1 --z 1
 python -m unittest discover -s experiments -p test_two_step_probe.py
 ```
 
-Next proof gate: formalize the second step in Lean through the shared
-C19Workspace environment, then test signal restoration and direct
-input compatibility under native evolution. The first-step theorem is
-already `native_first_product_step` in pinned LeanLanglandDerivation.
+Next proof gate: prove the incoming area Laplacian from the actual first
+native update in Lean, including the receiver's relaxing chi, then test
+signal restoration and direct input compatibility. The first-step theorem
+is already `native_first_product_step` in pinned LeanLanglandDerivation.
