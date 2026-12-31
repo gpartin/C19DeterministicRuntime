@@ -32,3 +32,11 @@ The third-step control in `EXPERIMENT_02.md` is derived by replaying the
 pinned update from the same initial Cauchy layers. Its receiver-suppressed
 comparison changes one second-layer component only as a sensitivity
 diagnostic; it is not itself a native C19 trajectory.
+
+The two-layer patch copies in `EXPERIMENT_03.md` are also diagnostic
+interventions. The reference third-step trajectory is native and unmodified;
+the patch copies isolate which local state determines its next output.
+`Locality.next_locality` and `Locality.stepPort_correct` formalize the
+one-step field dependency under the pinned action. They do not assert that
+the compact port or a copied patch is generated again by subsequent
+native evolution.

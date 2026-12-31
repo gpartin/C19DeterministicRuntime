@@ -48,5 +48,16 @@ logic gate, intelligence, or an operating system.
 third-site wave even when the proposed intermediate `psi₂` port is zero.
 This third-step control is exact-fraction computation, not yet a Lean
 theorem; it narrows the claim of direct composability for this preparation.
+`EXPERIMENT_03.md` tests a two-layer six-site state snapshot that reproduces
+the third-site Ψ vector in exact arithmetic across 12 prepared controls,
+but gives a different χ vector. `Locality.next_locality` proves the general
+one-step closed-neighborhood dependency from the pinned update: the
+previous target state and the current target plus 18 neighbors determine
+both next field vectors. `Locality.stepPort_correct` factors the same update
+through 18 complex component values, including the area and chi
+Laplacians computed from the halo. This one-step port is not closed under
+further evolution. Sufficiency of the smaller six-site snapshot for Ψ
+beyond the tested controls, and self-reproduction of a complete port,
+are not Lean theorems.
 
 Build: `lake build C19DeterministicRuntime`.

@@ -59,6 +59,10 @@ physical time step.
    third site can still have nonzero `psi₀`. See
    [EXPERIMENT_02.md](EXPERIMENT_02.md). Find a native local-state encoding
    with output isolation, restoration, fan-out, and a composable truth table.
+   A six-site, two-layer snapshot reproduces the next Ψ vector for the
+   tested preparation but gives the wrong χ. The full target neighborhood
+   reproduces both; see [EXPERIMENT_03.md](EXPERIMENT_03.md). Natural
+   recurrence of a complete port remains open.
 3. Derive retained memory, branching, and a finite program interpreter on
    one evolving substrate. Record where externally prepared inputs enter.
 4. Run an adaptive task through the controlled runtime. Specify its input,

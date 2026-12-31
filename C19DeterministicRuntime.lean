@@ -5,3 +5,4 @@ import C19DeterministicRuntime.LocalResponse
 import C19DeterministicRuntime.Prepared
 import C19DeterministicRuntime.ChiRelaxation
 import C19DeterministicRuntime.TwoStep
+import C19DeterministicRuntime.Locality
